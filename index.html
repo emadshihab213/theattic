@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Attic Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, private, warm. A friend upstairs, never a brochure.
+   IDEA: the salon's printed price menu, framed under the attic roof line.
+   PICTURE: the full The Attic lockup under its hairline gable on a burgundy radial field.
+   COLOUR and TYPE: burgundy #8A1230, deep #5E0820, blush, cream, ink. Italiana + Jost Light, Tajawal for Arabic.
+   LAYOUT: burgundy hero with booking buttons, category links, cream menu cards, location and booking band, footer. */
+:root{color-scheme:light dark;
+--bur:#8A1230;--deep:#5E0820;--ink0:#171311;--blush:#F0D0CB;--cream:#FBF1EE;--mid:#E2ACA7;
+--bg:light-dark(#FBF1EE,#1d0a0f);--card:light-dark(#fffaf8,#2a1016);--ink:light-dark(#171311,#FBF1EE);
+--soft:light-dark(#5b4a46,#d9bdb8);--accent:light-dark(#8A1230,#E2ACA7);--line:light-dark(#E2ACA7,#5a2430)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:Tajawal,Jost,system-ui,sans-serif;font-weight:400}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.disp{font-family:Italiana,serif;font-weight:400;letter-spacing:.01em}
+html[lang=ar] .disp:not(.brand){font-family:Tajawal,sans-serif;font-weight:500;letter-spacing:0}
+.lbl{font-family:Jost,sans-serif;font-weight:400;font-size:13px;letter-spacing:.08em;color:var(--accent)}
+html[lang=ar] .lbl{font-family:Tajawal,sans-serif;letter-spacing:0;font-size:14px}
+html{scroll-padding-top:72px}
+
+/* hero */
+.hero{position:relative;color:var(--cream);background:radial-gradient(120% 90% at 50% 20%,#a3183c 0%,var(--bur) 45%,var(--deep) 100%);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:2}
+.top .lbl{color:var(--blush)}
+.toggle{display:inline-flex;border:1px solid rgba(251,241,238,.45);border-radius:999px;padding:3px}
+.toggle button{all:unset;cursor:pointer;min-height:38px;min-width:52px;padding:0 14px;display:grid;place-items:center;border-radius:999px;font:400 14px Jost,Tajawal,sans-serif;color:var(--cream)}
+.toggle button[aria-pressed=true]{background:var(--cream);color:var(--bur)}
+.toggle button:focus-visible,.btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--mid);outline-offset:3px}
+.logo{position:relative;z-index:2;display:block;margin:clamp(18px,4vw,40px) auto 0;width:min(560px,92%)}
+.logo text{fill:var(--cream)}
+.tagline{position:relative;z-index:2;text-align:center;font-size:clamp(26px,4.4vw,40px);line-height:1.1;margin:18px 0 6px;text-wrap:balance}
+.sub{position:relative;z-index:2;text-align:center;color:var(--blush);margin:0 auto;max-width:40em}
+.btns{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:860px;margin:28px auto 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:400;font-size:15.5px;border:1px solid rgba(251,241,238,.55);color:var(--cream);transition:background .2s,color .2s}
+.btn:hover{background:rgba(251,241,238,.12)}
+.btn.main{background:var(--cream);color:var(--bur);border-color:var(--cream)}
+.btn.main:hover{background:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+.btn span{white-space:nowrap}
+
+/* nav */
+.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:14.5px;color:var(--soft);border:1px solid transparent;min-height:40px;display:flex;align-items:center}
+.nav a:hover{border-color:var(--line);color:var(--accent)}
+
+/* menu */
+.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+h2{font-size:clamp(34px,4.6vw,50px);line-height:1.05;margin:6px 0 0;text-wrap:balance}
+.note{color:var(--soft);font-size:15px;max-width:30em;margin:0}
+.grid{columns:2;column-gap:18px}
+.card{break-inside:avoid;margin:0 0 18px;display:block;background:var(--card);border:1px solid var(--line);padding:26px clamp(18px,3vw,30px) 18px;position:relative}
+.roof{display:block;width:84px;height:24px;margin:0 0 6px;stroke:var(--accent);stroke-width:1;fill:none}
+h3{font-size:clamp(26px,3vw,32px);line-height:1.1;margin:0 0 2px;color:var(--accent)}
+.card .ar-sub{color:var(--soft);font-size:14px;margin:0 0 12px}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:11px 0;border-top:1px solid var(--line);break-inside:avoid}
+.nm{font-weight:400}
+.dur{grid-column:1;color:var(--soft);font-size:13.5px;white-space:nowrap}
+.pr{grid-row:1/span 2;grid-column:2;align-self:center;text-align:end;white-space:nowrap;font-weight:400;color:var(--accent);font-size:17px}
+.pr small{display:block;font-size:12px;color:var(--soft);font-weight:300;line-height:1.1}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:400;padding:5px 12px;border-radius:999px;background:var(--bur);color:var(--cream);margin:0 0 12px}
+.card.off ul{opacity:.5}
+.card.off .pr{text-decoration:line-through;text-decoration-thickness:1px}
+
+/* visit */
+.visit{background:var(--blush);color:var(--ink0)}
+:root[data-theme=dark] .visit{background:#3a1520;color:var(--cream)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .visit{background:#3a1520;color:var(--cream)}}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.facts{display:grid;gap:14px;margin:18px 0 0}
+.facts div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;border-top:1px solid var(--mid);padding-top:12px}
+.facts dt{font-size:14px;opacity:.75}.facts dd{margin:0;font-weight:400}
+.facts a{text-decoration:none;border-bottom:1px solid currentColor}
+.vbtns{display:grid;gap:10px}
+.visit .btn{color:var(--cream);background:var(--bur);border-color:var(--bur)}
+.visit .btn:hover{background:var(--deep)}
+.visit .btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.visit .btn.ghost:hover{background:rgba(138,18,48,.08)}
+footer{background:var(--deep);color:var(--blush);text-align:center;font-size:14px}
+footer .brand{font-size:28px;color:var(--cream);display:block;margin-bottom:6px}
+@media(max-width:860px){.btns{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{columns:1}.vgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.btn{font-size:14.5px;padding:10px}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:rise .6s ease both}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap">
+    <div class="top">
+      <span class="lbl" data-i="where">Dabouq, Amman · Women only</span>
+      <div class="toggle" role="group" aria-label="Language">
+        <button type="button" id="b-en" aria-pressed="true">EN</button>
+        <button type="button" id="b-ar" aria-pressed="false" lang="ar">عربي</button>
+      </div>
+    </div>
+    <svg class="logo" viewBox="0 0 560 300" role="img" aria-label="The Attic Nail and Beauty Spa" dir="ltr">
+      <polyline points="70,92 280,8 490,92" fill="none" stroke="#FBF1EE" stroke-width="1.4"/>
+      <line x1="90" y1="132" x2="228" y2="132" stroke="#FBF1EE" stroke-width="1"/>
+      <line x1="332" y1="132" x2="470" y2="132" stroke="#FBF1EE" stroke-width="1"/>
+      <text x="280" y="144" text-anchor="middle" font-family="Italiana,serif" font-size="36">THE</text>
+      <text x="280" y="246" text-anchor="middle" font-family="Italiana,serif" font-size="118" letter-spacing="4">ATTIC</text>
+      <text x="280" y="290" text-anchor="middle" font-family="Jost,sans-serif" font-weight="300" font-size="21" letter-spacing="7">NAIL AND BEAUTY SPA</text>
+    </svg>
+    <p class="tagline disp" data-i="tag">A space of your own.</p>
+    <p class="sub" data-i="hours">Open daily, 10:00 AM to 7:00 PM. Book by message or call.</p>
+    <nav class="btns" aria-label="Book">
+      <a class="btn main wa" href="https://wa.me/962792828836" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg><span data-i="wa">WhatsApp</span></a>
+      <a class="btn" href="https://ig.me/m/theatticjo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg><span data-i="ig">Instagram DM</span></a>
+      <a class="btn" href="tel:+962792828836"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><span data-i="call">Call</span></a>
+      <a class="btn" href="https://www.google.com/maps/place/The+Attic+Nail+and+Beauty+Spa/@32.0135894,35.8329289,17z/data=!4m6!3m5!1s0x151ca19b00cfb431:0x76c2856b3a7a9edf!8m2!3d32.0135894!4d35.8329289" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i="loc">Location</span></a>
+    </nav>
+  </div>
+</header>
+
+<div class="navbar"><nav class="nav" id="nav" aria-label="Categories"></nav></div>
+
+<main class="band" id="menu">
+  <div class="wrap">
+    <div class="intro">
+      <div><span class="lbl" data-i="menuLbl">Service menu</span><h2 class="disp" data-i="menuH">Our services and prices</h2></div>
+      <p class="note" data-i="menuNote">Prices in Jordanian dinars. "From" means the final price depends on hair length or the work needed. Times are approximate.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<section class="visit band" id="visit">
+  <div class="wrap vgrid">
+    <div>
+      <span class="lbl" data-i="visitLbl">Visit and book</span>
+      <h2 class="disp" data-i="visitH">Come up to The Attic.</h2>
+      <dl class="facts">
+        <div><dt data-i="fAddr">Address</dt><dd data-i="addr">Yathreb St., Dabouq, Amman, Jordan</dd></div>
+        <div><dt data-i="fHours">Hours</dt><dd data-i="hrs">10:00 AM to 7:00 PM</dd></div>
+        <div><dt data-i="fPhone">Phone and WhatsApp</dt><dd><a href="tel:+962792828836" dir="ltr">+962 7 9282 8836</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/theatticjo/" target="_blank" rel="noopener" dir="ltr">@theatticjo</a></dd></div>
+      </dl>
+    </div>
+    <div class="vbtns">
+      <a class="btn wa" href="https://wa.me/962792828836" target="_blank" rel="noopener"><span data-i="wa2">Book on WhatsApp</span></a>
+      <a class="btn ghost" href="https://ig.me/m/theatticjo" target="_blank" rel="noopener"><span data-i="ig2">Message us on Instagram</span></a>
+      <a class="btn ghost" href="tel:+962792828836"><span data-i="call2">Call +962 7 9282 8836</span></a>
+      <a class="btn ghost" href="https://www.google.com/maps/place/The+Attic+Nail+and+Beauty+Spa/@32.0135894,35.8329289,17z/data=!4m6!3m5!1s0x151ca19b00cfb431:0x76c2856b3a7a9edf!8m2!3d32.0135894!4d35.8329289" target="_blank" rel="noopener"><span data-i="loc2">Open in Google Maps</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <span class="brand disp">The Attic</span>
+  <span data-i="foot">Nail and Beauty Spa · Dabouq, Amman · Women only</span>
+</footer>
+
+<script>
+{
+const T={
+en:{where:"Dabouq, Amman · Women only",tag:"A space of your own.",hours:"Open daily, 10:00 AM to 7:00 PM. Book by message or call.",wa:"WhatsApp",ig:"Instagram DM",call:"Call",loc:"Location",menuLbl:"Service menu",menuH:"Our services and prices",menuNote:"Prices in Jordanian dinars. \"From\" means the final price depends on hair length or the work needed. Times are approximate.",visitLbl:"Visit and book",visitH:"Come up to The Attic.",fAddr:"Address",addr:"Yathreb St., Dabouq, Amman, Jordan",fHours:"Hours",hrs:"10:00 AM to 7:00 PM",fPhone:"Phone and WhatsApp",wa2:"Book on WhatsApp",ig2:"Message us on Instagram",call2:"Call +962 7 9282 8836",loc2:"Open in Google Maps",foot:"Nail and Beauty Spa · Dabouq, Amman · Women only",jod:"JOD",from:"from",off:"Currently unavailable",h:"h",m:"min",waMsg:"Hello The Attic, I'd like to book an appointment."},
+ar:{where:"دابوق، عمّان · للسيدات فقط",tag:"مكان إلك لحالك.",hours:"فاتحين يومياً من 10 الصبح لـ 7 المسا. احجزي برسالة أو باتصال.",wa:"واتساب",ig:"رسالة إنستغرام",call:"اتصال",loc:"الموقع",menuLbl:"قائمة الخدمات",menuH:"خدماتنا وأسعارنا",menuNote:"الأسعار بالدينار الأردني. كلمة \"ابتداءً من\" يعني السعر النهائي بيعتمد على طول الشعر أو الشغل المطلوب. الأوقات تقريبية.",visitLbl:"زورينا واحجزي",visitH:"اطلعي لعنا عـ The Attic.",fAddr:"العنوان",addr:"شارع يثرب، دابوق، عمّان، الأردن",fHours:"ساعات العمل",hrs:"10:00 الصبح لـ 7:00 المسا",fPhone:"هاتف وواتساب",wa2:"احجزي على واتساب",ig2:"راسلينا على إنستغرام",call2:"اتصلي فينا",loc2:"افتحي الموقع على خرائط جوجل",foot:"Nail and Beauty Spa · دابوق، عمّان · للسيدات فقط",jod:"د.أ",from:"ابتداءً من",off:"غير متوفر حالياً",h:"س",m:"د",waMsg:"مرحبا The Attic، بدي أحجز موعد."}};
+
+// [English, Arabic, price JOD, minutes, from?]
+const C=[
+{id:"mani-pedi",en:"Manicure and pedicure",ar:"منكير وبدكير",items:[
+["Breathable gel","جل بريثابل",40,135],["Gel color","لون جل",36,135],["Normal color + cleaning","لون عادي مع تنظيف",24,85],["Cleaning","تنظيف",16,45]]},
+{id:"manicure",en:"Manicure",ar:"منكير",items:[
+["Breathable gel","جل بريثابل",20,60],["Gel color","لون جل",18,60],["Normal color + cleaning","لون عادي مع تنظيف",12,50],["Normal color","لون عادي",4,20],["Cleaning","تنظيف",8,30],["Soft gel","سوفت جل",35,60],["Gel nail extension","جل اكستنشن",50,180],["Extension refill","ريفل اكستنشن",25,60],["Extension removal","إزالة اكستنشن",10,15],["Fake nails, normal color","أظافر اصطناعية، لون عادي",20,90],["Fake nails, gel color","أظافر اصطناعية، لون جل",25,120],["Gel removal","إزالة جل",4,15],["Breathable gel base","بيس جل بريثابل",8,60],["Rubber base","رابر بيس",3,60],["Nail hardener, 1 finger","مقوّي أظافر، إصبع واحد",5,10]]},
+{id:"pedicure",en:"Pedicure",ar:"بدكير",items:[
+["Breathable gel color","لون جل بريثابل",20,75],["Gel color","لون جل",18,75],["Normal color + cleaning","لون عادي مع تنظيف",12,35],["Normal color","لون عادي",4,20],["Cleaning","تنظيف",8,15],["Extension refill","ريفل اكستنشن",25,60],["Gel removal","إزالة جل",5,15]]},
+{id:"hair",en:"Hair",ar:"شعر",items:[
+["Blow-dry","سشوار",8,45,1],["Cut + blow-dry","قص + سشوار",20,45,1],["Hair trim","قص شعر",8,35,1],["Wavy blow-dry","مموّج",10,45],["Iron waves","مموّج بالفير",10,60,1],["Braids","جدايل",10,45,1],["Hair dye","صبغة شعر",30,90,1],["Roots color","صبغة جذور",15,60],["Highlights","هايلايت",35,60,1],["Rinse","رينس",10,60],["Hair botox","بوتكس للشعر",50,60],["Protein","بروتين",50,240,1],["Treatment hair mask","ماسك معالج للشعر",10,30],["Moisturizing hair mask","ماسك مرطب للشعر",5,25]]},
+{id:"waxing",en:"Waxing",ar:"واكس",items:[
+["Underarm","باط",5,20],["Half arms","نص إيدين",6,60],["Half legs","نص إجرين",6,60],["Full arms","إيدين كاملين",10,15],["Full legs","إجرين كاملين",10,15],["Arms & legs","إيدين وإجرين",20,30],["Full body","كامل الجسم",35,60],["Face & eyebrows","وجه مع حواجب",10,30],["Face","وجه",10,10],["Half face","نص وجه",5,10]]},
+{id:"sugaring",en:"Sugaring",ar:"سكر",items:[
+["Full arms","إيدين",5,15],["Full legs","إجرين",5,15],["Arms & legs","إيدين وإجرين",10,30],["Full body","كامل الجسم",18,60],["Total sugaring","توتال سكر",25,60]]},
+{id:"body",en:"Scrub, paraffin and henna",ar:"سكرب، برافين وحنّة",items:[
+["Scrub, arms","سكرب إيدين",5,20],["Scrub, legs","سكرب إجرين",5,20],["Scrub, full body","سكرب كامل الجسم",10,40],["Paraffin, arms","برافين إيدين",5,20],["Paraffin, legs","برافين إجرين",5,20],["Paraffin, arms & legs","برافين إيدين وإجرين",10,40],["Henna","حنّة",3,30,1]]},
+{id:"brows",en:"Threading and lashes",ar:"خيط ورموش",items:[
+["Eyebrow threading","خيط حواجب",4,10],["Upper lip threading","خيط شوارب",2,10],["Eyebrows & upper lip","حواجب وشوارب",5,15],["Weekly lashes","رموش أسبوعية",10,20]]},
+{id:"massage",en:"Massage",ar:"مساج",off:1,items:[
+["Full body massage","مساج كامل الجسم",25,40],["Hot stone massage","مساج الأحجار الساخنة",50,50]]}];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const roof='<svg class="roof" viewBox="0 0 84 24" aria-hidden="true"><polyline points="1,23 42,2 83,23"/></svg>';
+const dur=(m,t)=>{const h=Math.floor(m/60),r=m%60;return [h?h+" "+t.h:"",r?r+" "+t.m:""].filter(Boolean).join(" ")};
+const html=document.documentElement,grid=document.getElementById("grid"),nav=document.getElementById("nav");
+
+function render(L){
+  const t=T[L],o=L==="en"?"ar":"en";
+  html.lang=L;html.dir=L==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;if(t[k]!=null)e.textContent=t[k]});
+  document.getElementById("b-en").setAttribute("aria-pressed",L==="en");
+  document.getElementById("b-ar").setAttribute("aria-pressed",L==="ar");
+  const wa="https://wa.me/962792828836?text="+encodeURIComponent(t.waMsg);
+  document.querySelectorAll("a.wa").forEach(a=>a.href=wa);
+  nav.innerHTML=C.map(c=>`<a href="#${c.id}">${esc(c[L])}</a>`).join("");
+  grid.innerHTML=C.map(c=>`<section class="card${c.off?" off":""}" id="${c.id}">${roof}
+    <h3 class="disp">${esc(c[L])}</h3><p class="ar-sub" lang="${o}">${esc(c[o])}</p>
+    ${c.off?`<p class="badge">${esc(t.off)}</p>`:""}
+    <ul>${c.items.map(i=>`<li><span class="nm">${esc(L==="en"?i[0]:i[1])}</span><span class="dur">${esc(dur(i[3],t))}</span><span class="pr">${i[4]?`<small>${esc(t.from)}</small>`:""}${i[2]} ${esc(t.jod)}</span></li>`).join("")}</ul></section>`).join("");
+  try{localStorage.setItem("attic-lang",L)}catch(e){}
+}
+function pick(L){try{if(location.hash!=="#"+L)history.replaceState(null,"","#"+L)}catch(e){}render(L)}
+document.getElementById("b-en").addEventListener("click",()=>pick("en"));
+document.getElementById("b-ar").addEventListener("click",()=>pick("ar"));
+let start="en";
+if(location.hash==="#ar"||location.hash==="#en")start=location.hash.slice(1);
+else{try{start=localStorage.getItem("attic-lang")||"en"}catch(e){}}
+render(start==="ar"?"ar":"en");
+}
+</script>
+</body>
+</html>
