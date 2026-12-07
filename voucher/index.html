@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Voucher · The Attic</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Check a gift voucher from The Attic Nail and Beauty Spa.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm and certain. Staff need a yes or no in one glance.
+   IDEA: the voucher itself, held up to the light.
+   PICTURE: burgundy band with the roof lockup, then one large result card.
+   COLOUR and TYPE: burgundy #8A1230, deep #5E0820, blush, cream. Italiana, Jost Light, Tajawal for Arabic.
+   LAYOUT: one column. Code box, check button, result. */
+:root{color-scheme:light;--bur:#8A1230;--deep:#5E0820;--blush:#F0D0CB;--cream:#FBF1EE;--mid:#E2ACA7;--ink:#171311;--soft:#5b4a46;--ok:#1f6b45;--okbg:#e7f3ec;--bad:#9b1c1c;--badbg:#fbe3e3;--warn:#8a5a00;--warnbg:#fbf0d9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:300 17px/1.55 Jost,system-ui,sans-serif}
+.ar{font-family:Tajawal,system-ui,sans-serif;font-weight:500}
+.hero{background:radial-gradient(120% 90% at 50% 20%,#a3183c 0%,var(--bur) 45%,var(--deep) 100%);color:var(--cream);text-align:center;padding:28px 16px 34px}
+.hero a{display:inline-block}
+.logo{width:min(300px,78vw);display:block;margin:0 auto}
+.logo text{fill:var(--cream)}
+h1{font:400 clamp(30px,6vw,42px)/1.1 Italiana,serif;letter-spacing:.04em;margin:16px 0 0}
+.hero .ar{display:block;font-size:22px;color:var(--blush);margin-top:4px}
+main{max-width:620px;margin:0 auto;padding:28px 16px 40px}
+form{display:grid;gap:10px}
+label{font-weight:400;color:var(--bur);display:flex;justify-content:space-between;gap:12px;font-size:16px}
+input{font:400 24px/1.2 Jost,monospace;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:14px;border:1.5px solid var(--mid);border-radius:14px;background:#fffaf8;color:var(--ink);width:100%}
+input:focus{outline:2px solid var(--bur);outline-offset:2px}
+button{font:400 18px Jost,Tajawal,sans-serif;min-height:52px;border:0;border-radius:999px;background:var(--bur);color:var(--cream);cursor:pointer}
+button:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+.hint{font-size:14px;color:var(--soft);text-align:center;margin:0}
+.res{margin-top:22px;border-radius:18px;padding:22px 20px;border:1.5px solid var(--mid);background:#fffaf8;display:none}
+.res.show{display:block}
+.st{display:flex;align-items:center;gap:14px;border-radius:12px;padding:14px 16px}
+.st svg{width:40px;height:40px;flex:none}
+.st b{display:block;font-weight:500;font-size:24px;line-height:1.15}
+.st .ar{display:block;font-size:22px}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.bad{background:var(--badbg);color:var(--bad)}.st.warn{background:var(--warnbg);color:var(--warn)}
+.amt{text-align:center;font:400 64px/1 Italiana,serif;color:var(--bur);margin:18px 0 4px}
+.amt small{font:300 22px Jost;letter-spacing:.1em}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0 0;font-size:16.5px}
+dt{color:var(--soft)}dd{margin:0;font-weight:400;text-align:end;overflow-wrap:anywhere}
+.note{font-size:14.5px;color:var(--soft);margin:14px 0 0;border-top:1px solid var(--mid);padding-top:12px}
+footer{text-align:center;font-size:14px;color:var(--soft);padding:0 16px 30px}
+footer a{color:var(--bur)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <a href="/" aria-label="The Attic home"><svg class="logo" viewBox="0 0 560 300" role="img" aria-label="The Attic Nail and Beauty Spa"><polyline points="70,92 280,8 490,92" fill="none" stroke="#FBF1EE" stroke-width="1.6"/><line x1="90" y1="132" x2="228" y2="132" stroke="#FBF1EE" stroke-width="1.2"/><line x1="332" y1="132" x2="470" y2="132" stroke="#FBF1EE" stroke-width="1.2"/><text x="280" y="144" text-anchor="middle" font-family="Italiana,serif" font-size="36">THE</text><text x="280" y="246" text-anchor="middle" font-family="Italiana,serif" font-size="118" letter-spacing="4">ATTIC</text><text x="280" y="290" text-anchor="middle" font-family="Jost,sans-serif" font-weight="300" font-size="21" letter-spacing="7">NAIL AND BEAUTY SPA</text></svg></a>
+  <h1>Gift voucher check</h1><span class="ar" dir="rtl">التحقق من قسيمة الهدية</span>
+</header>
+<main>
+  <form id="f" autocomplete="off">
+    <label for="c"><span>Voucher code</span><span class="ar" dir="rtl">رمز القسيمة</span></label>
+    <input id="c" name="c" inputmode="text" placeholder="K7QM3X" maxlength="9" spellcheck="false" autocapitalize="characters">
+    <button type="submit">Check · <span class="ar">تحقق</span></button>
+    <p class="hint">The 6-character code is written on the voucher. It never uses 0, O, 1 or I.</p>
+  </form>
+  <section class="res" id="r" aria-live="polite"></section>
+</main>
+<footer>The Attic Nail and Beauty Spa · Dabouq, Amman · <a href="https://wa.me/962792828836">WhatsApp +962 7 9282 8836</a></footer>
+<script src="voucher.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON = {
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>',
+  bad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 7v6m0 3.5v.5"/></svg>'
+};
+const banner = (k, en, ar) => `<div class="st ${k}">${ICON[k]}<div><b>${en}</b><span class="ar" dir="rtl">${ar}</span></div></div>`;
+const params = new URLSearchParams(location.search);
+
+async function run(code, names) {
+  const r = $("#r"), v = await VOUCHER.read(code);
+  r.classList.add("show");
+  if (!v.ok) {
+    r.innerHTML = v.reason === "format"
+      ? banner("warn", "Code looks incomplete", "الرمز غير مكتمل") + '<p class="note">A code has 6 letters and numbers, like K7QM3X. Check it was typed exactly.</p>'
+      : banner("bad", "Not a genuine voucher code", "رمز القسيمة غير صحيح") + '<p class="note">Check the code was typed exactly. If it still fails, do not accept the voucher and contact Emad.</p>';
+    return;
+  }
+  let head;
+  if (v.status === "expired") head = banner("bad", "Expired on " + VOUCHER.fmt(v.until), "انتهت صلاحيتها في " + VOUCHER.fmt(v.until));
+  else if (v.status === "future") head = banner("warn", "Issue date is in the future", "تاريخ الإصدار لم يأتِ بعد");
+  else {
+    const d = v.daysLeft, left = d === 0 ? "last day today" : d + (d === 1 ? " day left" : " days left");
+    const leftAr = d === 0 ? "اليوم آخر يوم" : "متبقي " + d + " يوم";
+    head = banner("ok", "Valid · " + left, "صالحة · " + leftAr);
+  }
+  const rows = [];
+  if (names && names.to) rows.push(["To · إلى", names.to]);
+  if (names && names.from) rows.push(["From · من", names.from]);
+  rows.push(["Code · الرمز", v.code], ["Issued · الإصدار", VOUCHER.fmt(v.issue)], ["Valid until · صالحة حتى", VOUCHER.fmt(v.until)]);
+  r.innerHTML = head +
+    `<div class="amt">${esc(v.amount)} <small>JD</small></div>` +
+    `<dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>` +
+    `<p class="note">Redeemable on all services at The Attic, once.<br><span class="ar" dir="rtl">تُستخدم مرة واحدة على جميع خدمات The Attic.</span></p>`;
+}
+
+$("#f").addEventListener("submit", e => { e.preventDefault(); run($("#c").value); });
+const c = params.get("c");
+if (c) { $("#c").value = c; run(c, { to: params.get("to"), from: params.get("from") }); }
+}
+</script>
+</body>
+</html>

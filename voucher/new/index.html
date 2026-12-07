@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Voucher · The Attic</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet back-office tool. Fill three things, get a voucher.
+   IDEA: the voucher pad on the front desk.
+   PICTURE: the finished voucher itself, large, as soon as it is made.
+   COLOUR and TYPE: burgundy #8A1230, blush, cream. Jost, Italiana for the title, Tajawal for Arabic.
+   LAYOUT: one column: amount, names, date, make. Then voucher, actions, recent list. */
+:root{color-scheme:light;--bur:#8A1230;--deep:#5E0820;--blush:#F0D0CB;--cream:#FBF1EE;--mid:#E2ACA7;--ink:#171311;--soft:#5b4a46}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:300 17px/1.55 Jost,system-ui,sans-serif}
+.ar{font-family:Tajawal,system-ui,sans-serif;font-weight:500}
+header{background:radial-gradient(120% 120% at 50% 0%,#a3183c 0%,var(--bur) 50%,var(--deep) 100%);color:var(--cream);padding:22px 16px;text-align:center}
+h1{font:400 clamp(28px,5vw,38px)/1.1 Italiana,serif;letter-spacing:.04em;margin:0}
+header p{margin:4px 0 0;color:var(--blush);font-size:15px}
+main{max-width:760px;margin:0 auto;padding:24px 16px 40px;display:grid;gap:18px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend,label{font-weight:400;color:var(--bur);font-size:16px;padding:0;margin-bottom:6px}
+.amts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.amts input{position:absolute;opacity:0}
+.amts label{margin:0;display:grid;place-items:center;min-height:64px;border:1.5px solid var(--mid);border-radius:14px;background:#fffaf8;font:400 30px Italiana,serif;color:var(--ink);cursor:pointer}
+.amts label small{font:300 15px Jost;letter-spacing:.08em}
+.amts input:checked+label{background:var(--bur);color:var(--cream);border-color:var(--bur)}
+.amts input:focus-visible+label{outline:2px solid var(--deep);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fld{display:grid}
+input[type=text],input[type=date]{font:400 18px Jost,Tajawal,sans-serif;padding:12px 14px;border:1.5px solid var(--mid);border-radius:12px;background:#fffaf8;color:var(--ink);width:100%;min-height:50px}
+input:focus{outline:2px solid var(--bur);outline-offset:1px}
+.btn{font:400 17px Jost,sans-serif;min-height:50px;padding:0 20px;border-radius:999px;border:1.5px solid var(--bur);background:#fffaf8;color:var(--bur);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.main{background:var(--bur);color:var(--cream)}
+.btn:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+.hint{font-size:14px;color:var(--soft);margin:0}
+#out{display:none;gap:14px}
+#out.show{display:grid}
+.code{text-align:center;background:#fffaf8;border:1.5px dashed var(--bur);border-radius:14px;padding:14px}
+.code b{display:block;font:500 clamp(24px,6vw,34px)/1.2 Jost,monospace;letter-spacing:.2em;color:var(--bur)}
+.code span{font-size:15px;color:var(--soft)}
+#img{width:100%;border-radius:10px;box-shadow:0 10px 30px rgba(94,8,32,.18);display:block}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts .btn{flex:1 1 160px}
+textarea{width:100%;font:300 15px/1.5 Jost,Tajawal,sans-serif;padding:12px;border:1.5px solid var(--mid);border-radius:12px;background:#fffaf8;min-height:150px}
+.msg{font-size:14px;color:var(--bur);min-height:1.4em;margin:0}
+details{background:#fffaf8;border:1px solid var(--mid);border-radius:12px;padding:12px 14px}
+summary{cursor:pointer;color:var(--bur);font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--blush);text-align:start}
+th{font-weight:400;color:var(--soft)}
+.scroll{overflow-x:auto}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>New gift voucher</h1><p>For The Attic team only · <span class="ar">للاستخدام الداخلي فقط</span></p></header>
+<main>
+  <form id="f" autocomplete="off">
+    <fieldset>
+      <legend>Amount</legend>
+      <div class="amts">
+        <input type="radio" name="a" id="a30" value="30"><label for="a30"><span>30 <small>JD</small></span></label>
+        <input type="radio" name="a" id="a40" value="40" checked><label for="a40"><span>40 <small>JD</small></span></label>
+        <input type="radio" name="a" id="a50" value="50"><label for="a50"><span>50 <small>JD</small></span></label>
+      </div>
+    </fieldset>
+    <div class="row" style="margin-top:16px">
+      <div class="fld"><label for="to">To (gifted to) · <span class="ar">إلى</span></label><input type="text" id="to" maxlength="40" placeholder="Lina"></div>
+      <div class="fld"><label for="from">From (gifter) · <span class="ar">من</span></label><input type="text" id="from" maxlength="40" placeholder="Sara"></div>
+    </div>
+    <div class="row" style="margin-top:14px;align-items:end">
+      <div class="fld"><label for="d">Issue date · <span class="ar">تاريخ الإصدار</span></label><input type="date" id="d"></div>
+      <button class="btn main" type="submit">Make voucher</button>
+    </div>
+    <p class="hint" style="margin-top:10px">Names are optional. Leave them blank to get just a code to write on a printed voucher.</p>
+  </form>
+
+  <section id="out" aria-live="polite">
+    <div class="code"><b id="code"></b><span id="until"></span></div>
+    <img id="img" alt="Personalised gift voucher">
+    <div class="acts">
+      <button class="btn main" id="share" type="button">Share voucher</button>
+      <a class="btn" id="dl" download>Download JPG</a>
+      <button class="btn" id="copy" type="button">Copy message</button>
+      <a class="btn" id="open" target="_blank" rel="noopener">Open check page</a>
+    </div>
+    <p class="msg" id="msg"></p>
+    <label for="txt">Message to send with it</label>
+    <textarea id="txt" readonly></textarea>
+  </section>
+
+  <details id="log"><summary>Vouchers made on this device</summary>
+    <p class="hint">Saved in this browser only. Copy it into your own record.</p>
+    <div class="scroll"><table><thead><tr><th>Code</th><th>To</th><th>From</th><th>Until</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="acts" style="margin-top:10px"><button class="btn" id="copylog" type="button">Copy list</button></div>
+  </details>
+</main>
+<script src="../voucher.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AR = /[؀-ۿ]/;
+// where the blank lines sit on the 1600x1000 voucher image: [left, right, lineY]
+const LINES = { to:[746,1463,143], from:[779,1466,267], code:[876,1353,391], issue:[834,1353,515], until:[841,1369,639] };
+const SITE = location.protocol.startsWith("http") ? location.origin : "https://theattic.pro";
+const t = VOUCHER.today();
+$("#d").value = t.getFullYear() + "-" + String(t.getMonth()+1).padStart(2,"0") + "-" + String(t.getDate()).padStart(2,"0");
+
+let blob = null, file = null;
+const say = m => { $("#msg").textContent = m; };
+const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+
+function fit(ctx, text, max, size, weight, fam) {
+  let s = size;
+  do { ctx.font = `${weight} ${s}px ${fam}`; s -= 2; } while (ctx.measureText(text).width > max && s > 20);
+}
+function put(ctx, key, text, opt = {}) {
+  if (!text) return;
+  const [l, r, y] = LINES[key], ar = AR.test(text);
+  const fam = ar ? "Tajawal" : (opt.fam || "Jost");
+  ctx.direction = ar ? "rtl" : "ltr";
+  ctx.textAlign = "center";
+  ctx.fillStyle = opt.color || "#171311";
+  ctx.letterSpacing = opt.ls || "0px";
+  fit(ctx, text, r - l - 30, opt.size || 46, ar ? 500 : (opt.weight || 400), fam);
+  ctx.fillText(text, (l + r) / 2, y - 12);
+}
+
+async function draw(v, to, from) {
+  await Promise.all(["400 46px Jost", "500 46px Jost", "500 46px Tajawal", "400 40px Italiana"].map(f => document.fonts.load(f, "Aa ب")));
+  const img = await loadImg(`../voucher-${v.amount}.jpg`);
+  const cv = document.createElement("canvas"); cv.width = img.width; cv.height = img.height;
+  const ctx = cv.getContext("2d"); ctx.drawImage(img, 0, 0);
+  put(ctx, "to", to, { size: 50 });
+  put(ctx, "from", from, { size: 50 });
+  put(ctx, "code", v.code, { size: 52, weight: 500, color: "#8A1230", ls: "10px" });
+  put(ctx, "issue", VOUCHER.fmt(v.issue), { size: 38 });
+  put(ctx, "until", VOUCHER.fmt(v.until), { size: 38, weight: 500, color: "#8A1230" });
+  return new Promise(ok => cv.toBlob(ok, "image/jpeg", 0.92));
+}
+
+function getLog() { try { return JSON.parse(localStorage.getItem("attic-vouchers") || "[]"); } catch { return []; } }
+function showLog() {
+  const L = getLog();
+  $("#rows").innerHTML = L.length ? L.map(x => `<tr><td>${esc(x.code)}</td><td>${esc(x.to)}</td><td>${esc(x.from)}</td><td>${esc(x.until)}</td></tr>`).join("") : '<tr><td colspan="4">None yet.</td></tr>';
+}
+showLog();
+
+$("#f").addEventListener("submit", async e => {
+  e.preventDefault(); say("");
+  const amt = new FormData(e.target).get("a");
+  const [y, m, d] = $("#d").value.split("-").map(Number);
+  if (!y) { say("Pick an issue date."); return; }
+  const to = $("#to").value.trim(), from = $("#from").value.trim();
+  const used = new Set(getLog().map(x => x.code));
+  let code; do { code = await VOUCHER.make(amt, new Date(y, m - 1, d)); } while (used.has(code) && used.size < 5000);
+  const v = await VOUCHER.read(code);
+  const link = `${SITE}/voucher/?c=${v.code}`;
+  const until = VOUCHER.fmt(v.until);
+  $("#code").textContent = v.code;
+  $("#until").textContent = `${amt} JD · valid until ${until}`;
+  $("#open").href = link;
+  const en =
+    `${to ? "Hi " + to + ", " : ""}${from ? from + " sent you" : "Here is"} a ${amt} JD gift voucher for The Attic Nail and Beauty Spa, valid on all services until ${until}.\n` +
+    `Book on WhatsApp +962 7 9282 8836 or Instagram @theatticjo.\nVoucher code: ${v.code}\nCheck it: ${link}`;
+  const ar =
+    `${to ? "مرحبا " + to + "، " : ""}${from ? "وصلتكِ قسيمة هدية من " + from : "هذه قسيمة هدية"} بقيمة ${amt} دينارًا من The Attic Nail and Beauty Spa، صالحة على جميع الخدمات حتى ${until}.\n` +
+    `للحجز: واتساب \u200E+962 7 9282 8836 أو إنستغرام @theatticjo\nرمز القسيمة: ${v.code}\nللتحقق: ${link}`;
+  $("#txt").value = AR.test(to + from) ? ar + "\n\n" + en : en + "\n\n" + ar;
+  blob = await draw(v, to, from);
+  file = new File([blob], `The-Attic-voucher-${v.code}.jpg`, { type: "image/jpeg" });
+  const url = URL.createObjectURL(blob);
+  $("#img").src = url; $("#dl").href = url; $("#dl").download = file.name;
+  $("#out").classList.add("show");
+  const L = getLog(); L.unshift({ code: v.code, to, from, until, made: new Date().toISOString().slice(0, 10) });
+  try { localStorage.setItem("attic-vouchers", JSON.stringify(L.slice(0, 500))); } catch {}
+  showLog();
+  $("#out").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+$("#share").addEventListener("click", async () => {
+  if (!file) return;
+  const data = { files: [file], text: $("#txt").value };
+  try {
+    if (navigator.canShare && navigator.canShare(data)) await navigator.share(data);
+    else { await navigator.clipboard.writeText($("#txt").value); say("Sharing isn't available here. Message copied: download the JPG and send both."); }
+  } catch (err) { if (err.name !== "AbortError") say("Couldn't share. Use Download JPG and Copy message instead."); }
+});
+$("#copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("#txt").value); say("Message copied."); } catch { $("#txt").select(); say("Select the text above and copy it."); }
+});
+$("#copylog").addEventListener("click", async () => {
+  const s = ["Code\tTo\tFrom\tValid until\tMade"].concat(getLog().map(x => [x.code, x.to, x.from, x.until, x.made].join("\t"))).join("\n");
+  try { await navigator.clipboard.writeText(s); say("List copied."); } catch { say("Couldn't copy the list on this browser."); }
+});
+}
+</script>
+</body>
+</html>
